@@ -1,0 +1,255 @@
+.sidebar {
+  position: fixed;
+  top: 80px; /* Height of the fixed navbar */
+  left: 0;
+  width: 80px; /* Default mini width */
+  height: calc(100vh - 80px);
+  background-color: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 999;
+  transition:
+    width 0.3s ease,
+    transform 0.3s ease;
+  /* Hidden by default on mobile, mini by default on desktop */
+  transform: translateX(-100%);
+}
+
+/* Desktop: Always visible, mini by default */
+@media screen and (min-width: 768px) {
+  .sidebar {
+    transform: translateX(0);
+  }
+
+  /* Mini state (default on desktop) */
+  .sidebar.mini {
+    width: 80px;
+  }
+
+  /* Expanded state */
+  .sidebar.expanded {
+    width: 250px;
+  }
+}
+
+/* Mobile: Hidden by default, expanded when shown */
+@media screen and (max-width: 767px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: 250px; /* Always full width on mobile when visible */
+  }
+
+  .sidebar.expanded {
+    transform: translateX(0);
+  }
+}
+
+.sidebar.dark-theme {
+  background-color: #212121;
+  border-right-color: #475569;
+}
+
+/* Sidebar header with close button */
+.sidebar-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dark-theme .sidebar-header {
+  border-bottom-color: #475569;
+}
+
+.sidebar-close-button {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #475569;
+  padding: 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.sidebar-close-button:hover {
+  background-color: #f1f5f9;
+}
+
+.dark-theme .sidebar-close-button {
+  color: #cbd5e1;
+}
+
+.dark-theme .sidebar-close-button:hover {
+  background-color: #475569;
+}
+
+.sidebar-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-list-item {
+  width: 100%;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 16px 12px; /* Adjusted padding for mini sidebar */
+  text-decoration: none;
+  color: #475569;
+  font-family: "Roboto";
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+  justify-content: flex-start;
+  min-height: 48px;
+}
+
+/* Expanded sidebar link styling */
+.sidebar.expanded .sidebar-link {
+  padding: 12px 24px; /* More padding when expanded */
+}
+
+/* Mini sidebar - center icons */
+.sidebar.mini .sidebar-link {
+  justify-content: center;
+  padding: 16px 8px;
+}
+
+.dark-theme .sidebar-link {
+  color: #cbd5e1;
+}
+
+.sidebar-link:hover {
+  background-color: #f8fafc;
+}
+
+.dark-theme .sidebar-link:hover {
+  background-color: #475569;
+}
+
+.sidebar-link.active {
+  background-color: #e2e8f0;
+  color: #ff0000;
+  font-weight: 600;
+}
+
+.dark-theme .sidebar-link.active {
+  background-color: #475569;
+  color: #ff0000;
+}
+
+.sidebar-icon {
+  font-size: 20px;
+  margin-right: 0; /* No margin in mini mode */
+  display: inline-block;
+  min-width: 24px;
+  text-align: center;
+}
+
+/* Add margin when expanded */
+.sidebar.expanded .sidebar-icon {
+  margin-right: 16px;
+}
+
+.sidebar-link-text {
+  font-size: 16px;
+}
+
+.sidebar-footer {
+  padding: 24px;
+}
+
+.contact-us-heading {
+  font-family: "Roboto";
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 16px 0;
+}
+
+.dark-theme .contact-us-heading {
+  color: #f1f5f9;
+}
+
+.social-icons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.social-icon {
+  font-size: 24px;
+  display: inline-block;
+  min-width: 32px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.footer-description {
+  font-family: "Roboto";
+  font-size: 14px;
+  line-height: 1.5;
+  color: #475569;
+  margin: 0;
+}
+
+.dark-theme .footer-description {
+  color: #cbd5e1;
+}
+
+/* Overlay for when sidebar is expanded */
+.sidebar-overlay {
+  position: fixed;
+  top: 80px; /* Start below the fixed header */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+  display: none; /* Hidden by default */
+}
+
+/* Show overlay on mobile when expanded */
+@media screen and (max-width: 767px) {
+  .sidebar.expanded ~ .sidebar-overlay {
+    display: block;
+  }
+}
+
+/* Hide sidebar header and footer text in mini mode */
+.sidebar.mini .sidebar-header {
+  display: none;
+}
+
+.sidebar.mini .sidebar-footer {
+  padding: 12px 8px;
+}
+
+.sidebar.mini .contact-us-heading,
+.sidebar.mini .footer-description {
+  display: none;
+}
+
+.sidebar.mini .social-icons {
+  justify-content: center;
+}
+
+/* Show close button only on mobile when expanded */
+@media screen and (max-width: 767px) {
+  .sidebar.expanded .sidebar-header {
+    display: flex;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .sidebar-header {
+    display: none; /* Always hide close button on desktop */
+  }
+}

@@ -1,0 +1,148 @@
+.login-container {
+  min-height: 100vh;
+  background-color: #f9f9f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.login-container.dark-theme {
+  background-color: #212121;
+}
+
+.login-card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 8px 40px rgba(7, 7, 7, 0.08);
+  padding: 48px 32px 32px;
+  width: 100%;
+  max-width: 350px;
+}
+
+.dark-theme .login-card {
+  background-color: #0f0f0f;
+  box-shadow: 0 8px 40px rgba(7, 7, 7, 0.4);
+}
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.login-logo {
+  height: 40px;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-container {
+  margin-bottom: 20px;
+}
+
+.input-label {
+  margin-bottom: 8px;
+  font-weight: bold;
+  font-size: 14px;
+  color: #475569;
+  display: block;
+}
+
+.dark-theme .input-label {
+  color: #f8fafc;
+}
+
+.username-input-field,
+.password-input-field {
+  font-size: 14px;
+  height: 40px;
+  border: 1px solid #d7dfe9;
+  background-color: #ffffff;
+  color: #64748b;
+  border-radius: 2px;
+  margin: 0;
+  padding: 8px 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dark-theme .username-input-field,
+.dark-theme .password-input-field {
+  background-color: #000000;
+  border-color: #475569;
+  color: #f8fafc;
+}
+
+.username-input-field:focus,
+.password-input-field:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.checkbox-input {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+}
+
+.checkbox-label {
+  font-weight: bold;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.dark-theme .checkbox-label {
+  color: #f1f5f9;
+}
+
+.login-button {
+  font-family: "Roboto";
+  font-weight: bold;
+  font-size: 14px;
+  padding: 12px 24px;
+  color: #ffffff;
+  background-color: #3b82f6;
+  border: none;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.login-button:hover {
+  background-color: #2563eb;
+}
+
+.login-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  align-self: flex-start;
+  font-size: 12px;
+  margin-top: 3px;
+  margin-bottom: 0;
+  font-family: "Roboto";
+  color: #ff0b37;
+}
+
+@media screen and (max-width: 768px) {
+  .login-container {
+    padding: 10px;
+  }
+
+  .login-card {
+    padding: 32px 24px 24px;
+  }
+}
